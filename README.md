@@ -4,6 +4,8 @@
 
 ComfyUI nodes and example workflows for illustration-to-layered-PSD, per-layer upscaling, layer adjustment, and optional Live2D motion preview on Windows.
 
+[观看 B 站演示 / Watch the demo on Bilibili](https://www.bilibili.com/video/BV1NEkYztErw/)
+
 ## 原作与适配
 
 **guanzhong2007 负责 ComfyUI 节点和工作流适配。** 本仓库提供节点封装、图层编辑、安装脚本及示例工作流。
