@@ -4,7 +4,14 @@
 
 ComfyUI nodes and example workflows for illustration-to-layered-PSD, per-layer upscaling, layer adjustment, and optional Live2D motion preview on Windows.
 
-本项目提供 ComfyUI 节点、工作流和适配脚本。拆层使用 See-through，Live2D 绑定使用 PSD2Live。作者与各项依赖的许可见 [NOTICE.md](NOTICE.md)。
+## 原作与适配
+
+**guanzhong2007 负责 ComfyUI 节点和工作流适配。** 本仓库提供节点封装、图层编辑、安装脚本及示例工作流。
+
+- 单图拆层来自 **shitagaki-lab 的 See-through 研究团队**。Windows 便携环境由 **iamtie34** 提供。 [See-through 原作](https://github.com/shitagaki-lab/see-through) · [See-through Portable](https://github.com/iamtie34/see-through-portable)
+- Live2D 绑定和导出使用 **tsunehimatoi 创建的 PSD2Live**。 [PSD2Live 原作](https://github.com/tsunehimatoi/psd2live)
+
+The ComfyUI integration is maintained by **guanzhong2007**. See-through provides the original layer decomposition, and PSD2Live provides model rigging and export. Full author credits and licenses are listed in [NOTICE.md](NOTICE.md).
 
 ## Windows 安装
 
