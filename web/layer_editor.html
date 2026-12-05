@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live2D 图层微调</title>
+<link rel="stylesheet" href="./layer_editor.css">
+<main>
+  <header>
+    <strong>图层效果</strong>
+    <button id="zoom" type="button" aria-pressed="false" disabled>局部放大</button>
+  </header>
+  <div class="editor">
+    <div id="stage" aria-label="图层效果预览">
+      <canvas></canvas>
+      <div id="empty">运行一次，载入可以微调的图层</div>
+    </div>
+    <div class="controls">
+      <label for="layer">选中图层</label>
+      <select id="layer" disabled><option>等待图层</option></select>
+      <div class="row">
+        <span>层序</span>
+        <div class="buttons">
+          <button id="raise" type="button" disabled>上移</button>
+          <button id="lower" type="button" disabled>下移</button>
+        </div>
+      </div>
+      <label class="row" for="dx">左右偏移 <span><input id="dx" type="number" step="1" value="0" disabled> px</span></label>
+      <label class="row" for="dy">上下偏移 <span><input id="dy" type="number" step="1" value="0" disabled> px</span></label>
+      <label class="row" for="scale">部位大小 <span><input id="scale" type="number" min="50" max="150" step="1" value="100" disabled> %</span></label>
+      <input id="scale-range" type="range" min="50" max="150" step="1" value="100" aria-label="部位大小" disabled>
+      <button id="reset" type="button" disabled>还原全部</button>
+    </div>
+  </div>
+  <footer>
+    <span id="status" role="status">等待工作流运行</span>
+    <button id="apply" type="button" disabled>应用并更新模型</button>
+  </footer>
+</main>
+<script type="module" src="./layer_editor.mjs"></script>
+</html>

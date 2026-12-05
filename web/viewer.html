@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live2D 动作预览</title>
+<link rel="stylesheet" href="./viewer.css">
+<main>
+  <div id="stage" aria-label="Live2D 模型">
+    <span id="status" role="status">运行工作流后显示模型</span>
+  </div>
+  <div class="actions" aria-label="试动作">
+    <button type="button" data-mode="idle" aria-pressed="false" disabled>待机</button>
+    <button type="button" data-mode="blink" disabled>眨眼</button>
+    <button type="button" data-mode="mouth" disabled>张嘴</button>
+    <button type="button" data-mode="turn" disabled>转头</button>
+    <button type="button" id="gaze" aria-pressed="false" disabled>视线跟随</button>
+    <button type="button" id="reset" disabled>归中</button>
+  </div>
+  <div class="sliders">
+    <label for="yaw">左右转头 <input id="yaw" type="range" min="-30" max="30" value="0" disabled><output for="yaw">0°</output></label>
+    <label for="pitch">抬头低头 <input id="pitch" type="range" min="-30" max="30" value="0" disabled><output for="pitch">0°</output></label>
+    <label for="mouth">嘴部开合 <input id="mouth" type="range" min="0" max="100" value="0" disabled><output for="mouth">0%</output></label>
+  </div>
+</main>
+<script defer src="/live2d-layers/vendor/pixi.min.js"></script>
+<script defer src="/live2d-layers/vendor/live2dcubismcore.min.js"></script>
+<script defer src="/live2d-layers/vendor/cubism4.min.js"></script>
+<script type="module" src="./viewer.mjs"></script>
+</html>

@@ -1,0 +1,410 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        32,
+        95
+      ],
+      "size": [
+        228,
+        350
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "image"
+          }
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "link": null,
+          "widget": {
+            "name": "upload"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "1 · 上传角色立绘",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "Live2DLayerSplitImage",
+      "pos": [
+        296,
+        95
+      ],
+      "size": [
+        238,
+        162
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 2
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "resolution",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "resolution"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "透明图层",
+          "type": "LIVE2D_LAYER_STACK",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "2 · AI 拆成透明图层",
+      "properties": {
+        "Node name for S&R": "Live2DLayerSplitImage"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        768,
+        30
+      ]
+    },
+    {
+      "id": 3,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        296,
+        340
+      ],
+      "size": [
+        238,
+        78
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "放大模型 · UltraSharp",
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "4x-UltraSharp.pth"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Live2DLayerUpscale2x",
+      "pos": [
+        569,
+        95
+      ],
+      "size": [
+        194,
+        85
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "layers",
+          "type": "LIVE2D_LAYER_STACK",
+          "link": 3
+        },
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "2× 透明图层",
+          "type": "LIVE2D_LAYER_STACK",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "3 · 每个图层放大 2×",
+      "properties": {
+        "Node name for S&R": "Live2DLayerUpscale2x"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 7,
+      "type": "Live2DLayerAdjust",
+      "pos": [
+        797,
+        95
+      ],
+      "size": [
+        474,
+        460
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "layers",
+          "type": "LIVE2D_LAYER_STACK",
+          "link": 5
+        },
+        {
+          "name": "edits",
+          "type": "LIVE2D_LAYER_EDITS",
+          "link": null,
+          "widget": {
+            "name": "edits"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "微调后图层",
+          "type": "LIVE2D_LAYER_STACK",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "4 · 微调图层",
+      "properties": {
+        "Node name for S&R": "Live2DLayerAdjust"
+      },
+      "widgets_values": [
+        "{}"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Live2DLayerSavePSD",
+      "pos": [
+        1312,
+        95
+      ],
+      "size": [
+        260,
+        384
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "layers",
+          "type": "LIVE2D_LAYER_STACK",
+          "link": 7
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "合成预览",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "PSD 路径",
+          "type": "STRING",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "5 · 保存分层 PSD 和预览",
+      "properties": {
+        "Node name for S&R": "Live2DLayerSavePSD"
+      },
+      "widgets_values": [
+        "Live2D/角色-图层2x"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "Live2DLayerMotionPreview",
+      "pos": [
+        1609,
+        95
+      ],
+      "size": [
+        408,
+        545
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "psd_path",
+          "type": "STRING",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "title": "6 · 调节动作",
+      "properties": {
+        "Node name for S&R": "Live2DLayerMotionPreview"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      1,
+      1,
+      2,
+      1,
+      "MASK"
+    ],
+    [
+      3,
+      2,
+      0,
+      4,
+      0,
+      "LIVE2D_LAYER_STACK"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      1,
+      "UPSCALE_MODEL"
+    ],
+    [
+      5,
+      4,
+      0,
+      7,
+      0,
+      "LIVE2D_LAYER_STACK"
+    ],
+    [
+      6,
+      5,
+      1,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      7,
+      7,
+      0,
+      5,
+      0,
+      "LIVE2D_LAYER_STACK"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.74,
+      "offset": [
+        83,
+        35
+      ]
+    }
+  },
+  "version": 0.4
+}

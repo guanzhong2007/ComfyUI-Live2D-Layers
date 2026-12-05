@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "paths": {
+    "see_through_root": "",
+    "python_exe": "",
+    "model_cache": "",
+    "psd2live_exe": ""
+  },
+  "models": {
+    "layerdiff": "layerdifforg/seethroughv0.0.2_layerdiff3d",
+    "marigold": "24yearsold/seethroughv0.0.1_marigold"
+  },
+  "parameters": {
+    "seed": 42,
+    "layerdiff_resolution": 768,
+    "steps": 30,
+    "layerdiff_group_offload": true,
+    "cache_tag_embeds": true,
+    "depth_resolution": 512,
+    "marigold_group_offload": false,
+    "tblr_split": true,
+    "atlas": 4096,
+    "mesh_spacing": 32,
+    "head_strength": 1.0,
+    "body_strength": 1.0
+  },
+  "validation": {
+    "required_eye_categories": ["eyewhite", "irides"],
+    "min_iris_white_overlap": 0.1,
+    "require_cmo3": true,
+    "require_moc3": true,
+    "require_physics": true,
+    "require_motion": true
+  }
+}
